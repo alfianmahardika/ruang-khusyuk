@@ -1,4 +1,4 @@
-/*! Rafiq Manasik — on-device core (no network, no microphone, no account).
+/*! Best Muslim Manasik — on-device core (no network, no microphone, no account).
  *  Loaded only after the dev flag is on and #manasik opens. */
 (function (root, factory) {
   var api = factory();
@@ -13,7 +13,8 @@
     lang: "bm_rafiq_lang",
     elderly: "bm_rafiq_elderly",
     localId: "bm_rafiq_local_id",
-    state: "bm_rafiq_state"
+    state: "bm_rafiq_state",
+    progress: "bm_bmm_ui"
   };
 
   var PACK_PATH = "manasik/pack-placeholder-0.0.1.json";
@@ -170,6 +171,7 @@
     storage.removeItem(KEYS.state);
     storage.removeItem(KEYS.lang);
     storage.removeItem(KEYS.elderly);
+    storage.removeItem(KEYS.progress);
   }
 
   function canonicalize(value) {
