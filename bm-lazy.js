@@ -1,6 +1,8 @@
 /*! Best Muslim — keep heavy features off the first paint.
  *  Home cards (Hari ini, growth) start after window load.
- *  Jejak Nur, the guide, and admin load the first time their page opens. */
+ *  Jejak Nur, the guide, and admin load the first time their page opens.
+ *  Rafiq Manasik registers only when the dev flag is on, and its script
+ *  loads only when #manasik is opened. */
 (function () {
   "use strict";
   var FEATS = {
@@ -51,7 +53,8 @@
     });
     jobs[name] = chain.then(function () {
       if (ready(name)) return;
-      return loadCss(f.css).then(function () { return loadJs(f.js); }).then(function () {
+      var seq = f.css ? loadCss(f.css).then(function () { return loadJs(f.js); }) : loadJs(f.js);
+      return seq.then(function () {
         try { document.dispatchEvent(new CustomEvent("bm:module", { detail: name })); } catch (e) {}
       });
     }).catch(function (err) {
@@ -70,6 +73,29 @@
     quran: ["panduan"],
     mushaf: ["panduan"]
   };
+
+  /* Captured before the app rewrites the hash to #beranda. */
+  var rafiqHashAtBoot = (location.hash || "").replace(/^#/, "");
+
+  function rafiqFlagOn() {
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var f = q.get("flag");
+      if (f === "manasik") localStorage.setItem("bm_rafiq_manasik", "1");
+      else if (f === "manasik-off") localStorage.removeItem("bm_rafiq_manasik");
+      if (f === "manasik-asr") localStorage.setItem("bm_rafiq_manasik_asr", "1");
+      else if (f === "manasik-asr-off") localStorage.removeItem("bm_rafiq_manasik_asr");
+      return localStorage.getItem("bm_rafiq_manasik") === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (rafiqFlagOn()) {
+    FEATS.manasikCore = { js: "manasik/rafiq-core.js", global: "RafiqManasikCore" };
+    FEATS.manasik = { js: "bm-rafiq-manasik.js", css: "bm-rafiq-manasik.css", global: "BmRafiqManasik", needs: ["manasikCore"] };
+    PAGE.manasik = ["manasik"];
+  }
 
   function missing(p) {
     if (p === "admin" && window.BM_STORE_BUILD) return [];
@@ -94,10 +120,65 @@
     return true;
   }
 
+  function injectManasikTile() {
+    var g = document.getElementById("lnGrid");
+    if (!g || g.querySelector("[data-tile=manasik]")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = g.classList.contains("k3-grid") ? "k3-tile" : "v2-tile";
+    b.setAttribute("data-tile", "manasik");
+    b.setAttribute("data-rafiq-dev", "1");
+    var ic = document.createElement("i");
+    ic.setAttribute("aria-hidden", "true");
+    ic.textContent = "▣";
+    var strong = document.createElement("b");
+    strong.textContent = "Rafiq Manasik";
+    var small = document.createElement("small");
+    small.textContent = "dev";
+    b.appendChild(ic);
+    b.appendChild(strong);
+    b.appendChild(small);
+    g.appendChild(b);
+  }
+
+  function watchManasikEntry() {
+    function arm() {
+      var host = document.getElementById("page-lainnya");
+      if (!host) return false;
+      injectManasikTile();
+      if (host._rmWatch) return true;
+      host._rmWatch = 1;
+      try {
+        new MutationObserver(function () { injectManasikTile(); }).observe(host, { childList: true, subtree: true });
+      } catch (e) {}
+      return true;
+    }
+    if (arm()) return;
+    var n = 0;
+    var timer = setInterval(function () {
+      n += 1;
+      if (arm() || n > 20) clearInterval(timer);
+    }, 300);
+  }
+
+  function openManasik() {
+    ensure("manasik").then(function () {
+      if (window.BmRafiqManasik && window.BmRafiqManasik.open) window.BmRafiqManasik.open();
+    }).catch(function () {});
+  }
+
   function boot() {
     wrapGo();
     /* Nav and other modules wrap go on DOMContentLoaded and again ~800ms later. Stay outside that chain. */
     setTimeout(wrapGo, 1200);
+    if (rafiqFlagOn()) {
+      watchManasikEntry();
+      if (rafiqHashAtBoot === "manasik") setTimeout(openManasik, 0);
+      window.addEventListener("hashchange", function () {
+        if (!rafiqFlagOn()) return;
+        if ((location.hash || "").replace(/^#/, "") === "manasik") openManasik();
+      });
+    }
     var home = function () {
       ensure("target").then(function () { return ensure("growth"); }).catch(function () {});
     };

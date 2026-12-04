@@ -1,0 +1,216 @@
+/* Rafiq Manasik skeleton. Scoped to #page-manasik so the rest of the app is untouched.
+   Palette: #0F3D2E green, #F5ECD8 cream, #D9B86A gold. No figures of living beings. */
+
+#page-manasik {
+  --rm-green: #0F3D2E;
+  --rm-cream: #F5ECD8;
+  --rm-gold: #D9B86A;
+  color: var(--rm-cream);
+}
+
+#page-manasik .rm-shell {
+  background: var(--rm-green);
+  color: var(--rm-cream);
+  border: 1px solid var(--rm-gold);
+  border-radius: 22px;
+  padding: 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#page-manasik[dir="rtl"] .rm-shell {
+  font-family: var(--font-arab), "Noto Naskh Arabic", serif;
+}
+
+#page-manasik .rm-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#page-manasik .rm-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+#page-manasik h1 {
+  font-size: 1.75rem;
+  color: var(--rm-cream);
+}
+
+#page-manasik h2 {
+  font-size: 1.35rem;
+  color: var(--rm-cream);
+}
+
+#page-manasik p,
+#page-manasik li {
+  color: var(--rm-cream);
+}
+
+#page-manasik .rm-badge {
+  display: inline-block;
+  border: 1px solid var(--rm-gold);
+  color: var(--rm-gold);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#page-manasik .rm-note,
+#page-manasik .rm-card {
+  background: rgba(245, 236, 216, 0.08);
+  border: 1px solid rgba(217, 184, 106, 0.55);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+#page-manasik .rm-actions,
+#page-manasik .rm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#page-manasik .rm-btn {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 2px solid var(--rm-gold);
+  background: transparent;
+  color: var(--rm-cream);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+#page-manasik .rm-btn.gold {
+  background: var(--rm-gold);
+  color: var(--rm-green);
+}
+
+#page-manasik .rm-btn.on {
+  background: var(--rm-cream);
+  color: var(--rm-green);
+  border-color: var(--rm-cream);
+}
+
+#page-manasik .rm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#page-manasik .rm-btn:focus-visible {
+  outline: 3px solid var(--rm-cream);
+  outline-offset: 3px;
+}
+
+#page-manasik .rm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#page-manasik .rm-row .rm-btn {
+  flex: 1 1 140px;
+}
+
+#page-manasik .rm-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 0.95rem;
+}
+
+#page-manasik .rm-meta b {
+  color: var(--rm-cream);
+  font-weight: 700;
+}
+
+#page-manasik pre.rm-export {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #08261c;
+  color: var(--rm-cream);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  max-height: 240px;
+  overflow: auto;
+}
+
+#page-manasik .rm-live {
+  min-height: 1.2em;
+}
+
+#page-manasik.rm-elderly {
+  font-size: 1.35rem;
+}
+
+#page-manasik.rm-elderly h1 {
+  font-size: 2.15rem;
+}
+
+#page-manasik.rm-elderly h2 {
+  font-size: 1.7rem;
+}
+
+#page-manasik.rm-elderly .rm-btn {
+  min-height: 64px;
+  font-size: 1.35rem;
+  padding: 16px 18px;
+}
+
+#page-manasik.rm-elderly .rm-badge,
+#page-manasik.rm-elderly .rm-btn.gold,
+#page-manasik.rm-elderly .rm-meta b {
+  color: var(--rm-green);
+  background: var(--rm-cream);
+  border-color: var(--rm-cream);
+}
+
+#page-manasik.rm-elderly .rm-badge {
+  display: inline-block;
+  padding: 6px 12px;
+}
+
+#page-manasik.rm-elderly .rm-btn.gold {
+  color: var(--rm-green);
+}
+
+#page-manasik.rm-elderly .rm-note,
+#page-manasik.rm-elderly .rm-card,
+#page-manasik.rm-elderly p,
+#page-manasik.rm-elderly li,
+#page-manasik.rm-elderly h1,
+#page-manasik.rm-elderly h2 {
+  color: var(--rm-cream);
+  background-color: transparent;
+}
+
+#page-manasik.rm-elderly .rm-note,
+#page-manasik.rm-elderly .rm-card {
+  background: rgba(245, 236, 216, 0.08);
+  border-color: var(--rm-cream);
+}
+
+#page-manasik.rm-elderly pre.rm-export {
+  color: var(--rm-cream);
+  background: #08261c;
+  font-size: 1.05rem;
+}
