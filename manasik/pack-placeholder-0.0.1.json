@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "packId": "rafiq-manasik-placeholder",
+  "packVersion": "0.0.1",
+  "contentStatus": "placeholder",
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "c64a6f97fa935767d3cf5f3ab1ac78358349aca32a32bbfed479ac63d257be96"
+  },
+  "languages": [
+    "id",
+    "ar"
+  ],
+  "notice": {
+    "id": "[PLACEHOLDER] Paket kerangka. Bukan naskah resmi, bukan dalil, dan bukan terjemahan.",
+    "ar": "[PLACEHOLDER] حزمة هيكل. ليست نصًا رسميًا ولا دليلًا ولا ترجمة."
+  },
+  "steps": [
+    {
+      "id": "ihram",
+      "order": 1,
+      "rite": "ihram",
+      "title": {
+        "id": "[PLACEHOLDER] Langkah kerangka 1: ihram.",
+        "ar": "[PLACEHOLDER] خطوة تجريبية 1."
+      },
+      "body": {
+        "id": "[PLACEHOLDER] Teks latihan kerangka untuk urutan contoh. Bukan tuntunan ibadah.",
+        "ar": "[PLACEHOLDER] نص تجريبي للترتيب فقط. ليس إرشادًا للعبادة."
+      },
+      "audioRef": "manasik/audio/placeholder-ihram.mp3",
+      "audioStatus": "missing-placeholder",
+      "dalil": {
+        "source": "",
+        "grade": "",
+        "madhhab": "",
+        "translationSource": "",
+        "locator": ""
+      }
+    },
+    {
+      "id": "miqat",
+      "order": 2,
+      "rite": "miqat",
+      "title": {
+        "id": "[PLACEHOLDER] Langkah kerangka 2: miqat.",
+        "ar": "[PLACEHOLDER] خطوة تجريبية 2."
+      },
+      "body": {
+        "id": "[PLACEHOLDER] Teks latihan kerangka untuk urutan contoh. Bukan tuntunan ibadah.",
+        "ar": "[PLACEHOLDER] نص تجريبي للترتيب فقط. ليس إرشادًا للعبادة."
+      },
+      "audioRef": "manasik/audio/placeholder-miqat.mp3",
+      "audioStatus": "missing-placeholder",
+      "dalil": {
+        "source": "",
+        "grade": "",
+        "madhhab": "",
+        "translationSource": "",
+        "locator": ""
+      }
+    },
+    {
+      "id": "tawaf",
+      "order": 3,
+      "rite": "tawaf",
+      "title": {
+        "id": "[PLACEHOLDER] Langkah kerangka 3: tawaf.",
+        "ar": "[PLACEHOLDER] خطوة تجريبية 3."
+      },
+      "body": {
+        "id": "[PLACEHOLDER] Teks latihan kerangka untuk urutan contoh. Bukan tuntunan ibadah.",
+        "ar": "[PLACEHOLDER] نص تجريبي للترتيب فقط. ليس إرشادًا للعبادة."
+      },
+      "audioRef": "manasik/audio/placeholder-tawaf.mp3",
+      "audioStatus": "missing-placeholder",
+      "dalil": {
+        "source": "",
+        "grade": "",
+        "madhhab": "",
+        "translationSource": "",
+        "locator": ""
+      }
+    },
+    {
+      "id": "sai",
+      "order": 4,
+      "rite": "sai",
+      "title": {
+        "id": "[PLACEHOLDER] Langkah kerangka 4: sai.",
+        "ar": "[PLACEHOLDER] خطوة تجريبية 4."
+      },
+      "body": {
+        "id": "[PLACEHOLDER] Teks latihan kerangka untuk urutan contoh. Bukan tuntunan ibadah.",
+        "ar": "[PLACEHOLDER] نص تجريبي للترتيب فقط. ليس إرشادًا للعبادة."
+      },
+      "audioRef": "manasik/audio/placeholder-sai.mp3",
+      "audioStatus": "missing-placeholder",
+      "dalil": {
+        "source": "",
+        "grade": "",
+        "madhhab": "",
+        "translationSource": "",
+        "locator": ""
+      }
+    },
+    {
+      "id": "tahallul",
+      "order": 5,
+      "rite": "tahallul",
+      "title": {
+        "id": "[PLACEHOLDER] Langkah kerangka 5: tahallul.",
+        "ar": "[PLACEHOLDER] خطوة تجريبية 5."
+      },
+      "body": {
+        "id": "[PLACEHOLDER] Teks latihan kerangka untuk urutan contoh. Bukan tuntunan ibadah.",
+        "ar": "[PLACEHOLDER] نص تجريبي للترتيب فقط. ليس إرشادًا للعبادة."
+      },
+      "audioRef": "manasik/audio/placeholder-tahallul.mp3",
+      "audioStatus": "missing-placeholder",
+      "dalil": {
+        "source": "",
+        "grade": "",
+        "madhhab": "",
+        "translationSource": "",
+        "locator": ""
+      }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-knowledge",
+      "kind": "knowledge",
+      "title": {
+        "id": "[PLACEHOLDER] Kuis kerangka offline.",
+        "ar": "[PLACEHOLDER] اختبار تجريبي دون اتصال."
+      },
+      "items": [
+        {
+          "id": "k1",
+          "prompt": {
+            "id": "[PLACEHOLDER] Soal kerangka satu. Pilih jawaban contoh.",
+            "ar": "[PLACEHOLDER] سؤال تجريبي واحد."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "k2",
+          "prompt": {
+            "id": "[PLACEHOLDER] Soal kerangka dua. Pilih jawaban contoh.",
+            "ar": "[PLACEHOLDER] سؤال تجريبي اثنان."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "k3",
+          "prompt": {
+            "id": "[PLACEHOLDER] Soal kerangka tiga. Pilih jawaban contoh.",
+            "ar": "[PLACEHOLDER] سؤال تجريبي ثلاثة."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz-simulation",
+      "kind": "simulation",
+      "title": {
+        "id": "[PLACEHOLDER] Simulasi urutan kerangka.",
+        "ar": "[PLACEHOLDER] محاكاة ترتيب تجريبية."
+      },
+      "items": [
+        {
+          "id": "s1",
+          "prompt": {
+            "id": "[PLACEHOLDER] Titik cek kerangka 1.",
+            "ar": "[PLACEHOLDER] نقطة تحقق تجريبية 1."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          },
+          "stepId": "ihram"
+        },
+        {
+          "id": "s2",
+          "prompt": {
+            "id": "[PLACEHOLDER] Titik cek kerangka 2.",
+            "ar": "[PLACEHOLDER] نقطة تحقق تجريبية 2."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          },
+          "stepId": "miqat"
+        },
+        {
+          "id": "s3",
+          "prompt": {
+            "id": "[PLACEHOLDER] Titik cek kerangka 3.",
+            "ar": "[PLACEHOLDER] نقطة تحقق تجريبية 3."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          },
+          "stepId": "tawaf"
+        },
+        {
+          "id": "s4",
+          "prompt": {
+            "id": "[PLACEHOLDER] Titik cek kerangka 4.",
+            "ar": "[PLACEHOLDER] نقطة تحقق تجريبية 4."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          },
+          "stepId": "sai"
+        },
+        {
+          "id": "s5",
+          "prompt": {
+            "id": "[PLACEHOLDER] Titik cek kerangka 5.",
+            "ar": "[PLACEHOLDER] نقطة تحقق تجريبية 5."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          },
+          "stepId": "tahallul"
+        }
+      ]
+    }
+  ],
+  "assessments": {
+    "pre": {
+      "phase": "pre",
+      "title": {
+        "id": "[PLACEHOLDER] Tes awal kerangka.",
+        "ar": "[PLACEHOLDER] اختبار قبلي تجريبي."
+      },
+      "confidencePrompt": {
+        "id": "[PLACEHOLDER] Keyakinan contoh, skala 1 sampai 5. Bukan data pribadi.",
+        "ar": "[PLACEHOLDER] ثقة تجريبية من 1 إلى 5. ليست بيانات شخصية."
+      },
+      "items": [
+        {
+          "id": "pre1",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir awal kerangka satu.",
+            "ar": "[PLACEHOLDER] بند قبلي تجريبي واحد."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "pre2",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir awal kerangka dua.",
+            "ar": "[PLACEHOLDER] بند قبلي تجريبي اثنان."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "pre3",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir awal kerangka tiga.",
+            "ar": "[PLACEHOLDER] بند قبلي تجريبي ثلاثة."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        }
+      ]
+    },
+    "post": {
+      "phase": "post",
+      "title": {
+        "id": "[PLACEHOLDER] Tes akhir kerangka.",
+        "ar": "[PLACEHOLDER] اختبار بعدي تجريبي."
+      },
+      "confidencePrompt": {
+        "id": "[PLACEHOLDER] Keyakinan contoh sesudah latihan, skala 1 sampai 5.",
+        "ar": "[PLACEHOLDER] ثقة تجريبية بعد التدريب، من 1 إلى 5."
+      },
+      "items": [
+        {
+          "id": "post1",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir akhir kerangka satu.",
+            "ar": "[PLACEHOLDER] بند بعدي تجريبي واحد."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "post2",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir akhir kerangka dua.",
+            "ar": "[PLACEHOLDER] بند بعدي تجريبي اثنان."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        },
+        {
+          "id": "post3",
+          "prompt": {
+            "id": "[PLACEHOLDER] Butir akhir kerangka tiga.",
+            "ar": "[PLACEHOLDER] بند بعدي تجريبي ثلاثة."
+          },
+          "choices": [
+            {
+              "id": "a",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh A.",
+                "ar": "[PLACEHOLDER] خيار تجريبي أ."
+              }
+            },
+            {
+              "id": "b",
+              "label": {
+                "id": "[PLACEHOLDER] Pilihan contoh B.",
+                "ar": "[PLACEHOLDER] خيار تجريبي ب."
+              }
+            }
+          ],
+          "answerId": "a",
+          "dalil": {
+            "source": "",
+            "grade": "",
+            "madhhab": "",
+            "translationSource": "",
+            "locator": ""
+          }
+        }
+      ]
+    }
+  },
+  "recitation": {
+    "id": "recite-placeholder",
+    "title": {
+      "id": "[PLACEHOLDER] Latihan dengar dan ulangi.",
+      "ar": "[PLACEHOLDER] تدريب استمع ثم أعد."
+    },
+    "line": {
+      "id": "[PLACEHOLDER] Baris contoh untuk diulang. Bukan doa dan bukan ayat.",
+      "ar": "[PLACEHOLDER] سطر تجريبي للإعادة. ليس دعاءً ولا آية."
+    },
+    "disclaimer": {
+      "id": "[PLACEHOLDER] Alat bantu belum aktif. Bukan penentu sahnya ibadah.",
+      "ar": "[PLACEHOLDER] أداة المساعدة غير مفعّلة. ليست حكمًا على صحة العبادة."
+    },
+    "audioRef": "manasik/audio/placeholder-recite.mp3",
+    "audioStatus": "missing-placeholder"
+  }
+}

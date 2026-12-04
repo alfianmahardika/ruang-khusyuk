@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bestmuslim.app/schemas/rafiq-manasik-content-pack-1.json",
+  "title": "Rafiq Manasik content pack",
+  "description": "Versioned offline pack for the Rafiq Manasik skeleton. Religious prose, dalil text, and translations stay empty until a licensed source is approved. This schema does not embed Qur'an text or a manasik book.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packId", "packVersion", "contentStatus", "checksum", "languages", "notice", "steps", "quizzes", "assessments", "recitation"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packId": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+    "packVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "contentStatus": { "enum": ["placeholder", "reviewed"] },
+    "checksum": { "$ref": "#/$defs/checksum" },
+    "languages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": { "enum": ["id", "ar"] },
+      "allOf": [
+        { "contains": { "const": "id" } },
+        { "contains": { "const": "ar" } }
+      ]
+    },
+    "notice": { "$ref": "#/$defs/localized" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "quizzes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/quiz" }
+    },
+    "assessments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pre", "post"],
+      "properties": {
+        "pre": { "$ref": "#/$defs/assessment" },
+        "post": { "$ref": "#/$defs/assessment" }
+      }
+    },
+    "recitation": { "$ref": "#/$defs/recitation" }
+  },
+  "$defs": {
+    "checksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "value": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "description": "SHA-256 hex of the canonical JSON of this pack with the checksum key removed. Canonical form sorts object keys and has no whitespace. See manasik/rafiq-core.js canonicalize."
+    },
+    "localized": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ar"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "ar": { "type": "string", "minLength": 1, "maxLength": 800 }
+      }
+    },
+    "dalil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "grade", "madhhab", "translationSource", "locator"],
+      "description": "Metadata only. Leave strings empty until a scholar-approved source is licensed. Do not paste book text, Qur'an text, or a translation here.",
+      "properties": {
+        "source": { "type": "string", "maxLength": 120 },
+        "grade": { "type": "string", "pattern": "^$|^(sahih|hasan)$" },
+        "madhhab": { "type": "string", "pattern": "^$|^(syafii|hanafi|maliki|hanbali)$" },
+        "translationSource": { "type": "string", "maxLength": 120 },
+        "locator": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "audioRef": {
+      "type": "string",
+      "pattern": "^manasik/audio/[a-z0-9][a-z0-9._-]*\\.mp3$"
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "rite", "title", "body", "audioRef", "audioStatus", "dalil"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "rite": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+        "title": { "$ref": "#/$defs/localized" },
+        "body": { "$ref": "#/$defs/localized" },
+        "audioRef": { "$ref": "#/$defs/audioRef" },
+        "audioStatus": { "enum": ["missing-placeholder", "bundled"] },
+        "dalil": { "$ref": "#/$defs/dalil" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]{1,8}$" },
+        "label": { "$ref": "#/$defs/localized" }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "choices", "answerId", "dalil"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "stepId": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "prompt": { "$ref": "#/$defs/localized" },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "answerId": { "type": "string", "pattern": "^[a-z0-9]{1,8}$" },
+        "dalil": { "$ref": "#/$defs/dalil" }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "items"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "kind": { "enum": ["knowledge", "simulation"] },
+        "title": { "$ref": "#/$defs/localized" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/item" }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "title", "confidencePrompt", "items"],
+      "properties": {
+        "phase": { "enum": ["pre", "post"] },
+        "title": { "$ref": "#/$defs/localized" },
+        "confidencePrompt": { "$ref": "#/$defs/localized" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/item" }
+        }
+      }
+    },
+    "recitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "line", "disclaimer", "audioRef", "audioStatus"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" },
+        "title": { "$ref": "#/$defs/localized" },
+        "line": { "$ref": "#/$defs/localized" },
+        "disclaimer": { "$ref": "#/$defs/localized" },
+        "audioRef": { "$ref": "#/$defs/audioRef" },
+        "audioStatus": { "enum": ["missing-placeholder", "bundled"] }
+      }
+    }
+  }
+}
