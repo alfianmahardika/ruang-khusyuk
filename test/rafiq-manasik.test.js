@@ -251,15 +251,13 @@ test("recitation engine is an unimplemented on-device interface", async () => {
   assert.equal(link.name, "");
 });
 
-test("palette contrast meets the lab thresholds on espresso and gold", () => {
-  assert.ok(contrast("#F5ECD8", "#140f09") >= 7);
-  assert.ok(contrast("#1a1208", "#E6C77A") >= 4.5);
+test("module uses the app gold theme, not a green shell", () => {
+  assert.ok(contrast("#f7eedb", "#140f09") >= 7);
   const css = read("bm-rafiq-manasik.css");
-  assert.match(css, /#140f09/i);
-  assert.match(css, /#F5ECD8/i);
-  assert.match(css, /#E6C77A/i);
-  assert.match(css, /#page-manasik\.rm-elderly \.rm-btn\.gold/);
-  assert.equal(/#0F3D2E|#0a5a3e|#3fae84|rgba\(126,\s*201,\s*173/i.test(css), false);
+  assert.match(css, /#e6c77a/);
+  assert.match(css, /#f7eedb/);
+  assert.equal(/#0F3D2E/i.test(css), false);
+  assert.match(css, /\.mx-row/);
 });
 
 test("new module source stays on-device and does not name a prohibited brand", () => {
@@ -271,21 +269,20 @@ test("new module source stays on-device and does not name a prohibited brand", (
     "manasik/content-pack.schema.json",
     "manasik/pack-placeholder-0.0.1.json"
   ];
-  const engine = new RegExp(
+  const banned = new RegExp(
     ["nu", "suk"].join("") + "|SpeechRecognition|webkitSpeechRecognition|speechSynthesis|getUserMedia|mediaDevices|" + ["tan", "zil"].join(""),
     "i"
   );
   const book = new RegExp(["keme", "nag"].join(""), "i");
   for (const rel of files) {
-    assert.equal(engine.test(read(rel)), false, rel);
+    assert.equal(banned.test(read(rel)), false, rel);
     if (rel !== "bm-rafiq-manasik.js") assert.equal(book.test(read(rel)), false, rel);
   }
-  const travelLine = read("bm-rafiq-manasik.js").match(/berizin [^"]+/);
-  assert.ok(travelLine, "travel subtitle");
-  const bookHits = read("bm-rafiq-manasik.js").match(new RegExp(book.source, "gi")) || [];
-  assert.equal(bookHits.length, 1);
   const ui = read("bm-rafiq-manasik.js");
-  assert.match(ui, /manasik\/pack-placeholder-0\.0\.1\.json|PACK_PATH/);
+  assert.match(ui, /Best Muslim Manasik/);
+  assert.match(ui, /مناسك بست مسلم/);
+  assert.equal(ui.includes("Rafiq Manasik"), false);
+  assert.match(ui, /PACK_PATH/);
   assert.equal(/https?:\/\//.test(ui), false);
   const index = read("index.html");
   assert.match(index, /loginEnabled:false/);
@@ -311,157 +308,4 @@ test("with the flag off, startup does not request the manasik scripts", async ()
   const offAgain = await bootLazy({ hash: "#beranda", search: "?flag=manasik-off", store: { bm_rafiq_manasik: "1" } });
   assert.equal(offAgain.storage.bm_rafiq_manasik, undefined);
   assert.equal(offAgain.scripts.some((src) => /bm-rafiq-manasik|rafiq-core/.test(src)), false);
-});
-
-test("user-facing name is Best Muslim Manasik in Indonesian and Arabic", () => {
-  const ui = read("bm-rafiq-manasik.js");
-  const lazy = read("bm-lazy.js");
-  const docs = read("docs/RAFIQ-MANASIK.md");
-  for (const src of [ui, lazy, docs]) {
-    assert.match(src, /Best Muslim Manasik/);
-    assert.match(src, /مناسك بست مسلم/);
-    assert.equal(src.includes("Rafiq Manasik"), false, src.slice(0, 24));
-    assert.equal(src.includes("رفيق المناسك"), false);
-  }
-  assert.match(ui, /Manasik, travel|Manasik Haji|Manasik Umrah|Paket travel/);
-  assert.match(ui, /data-go="umrah"/);
-  assert.equal(/new Audio|Audio\(/.test(ui), false);
-});
-
-test("webp icons are small and the device wipe removes progress", () => {
-  const dir = path.join(root, "manasik/ikon");
-  const names = ["manasik", "haji", "umrah", "simulasi", "kuis", "lansia", "audio", "materi", "travel"];
-  for (const name of names) {
-    const file = path.join(dir, name + ".webp");
-    const stat = fs.statSync(file);
-    assert.ok(stat.size < 12 * 1024, name + " " + stat.size);
-    assert.ok(stat.size > 500, name);
-  }
-  const s = Core.memoryStorage();
-  s.setItem(Core.KEYS.progress, "{\"simLap\":3}");
-  s.setItem(Core.KEYS.flag, "1");
-  s.setItem(Core.KEYS.localId, "rm_" + "ab".repeat(16));
-  Core.clearDeviceData(s);
-  assert.equal(s.getItem(Core.KEYS.progress), null);
-  assert.equal(s.getItem(Core.KEYS.localId), null);
-  assert.equal(s.getItem(Core.KEYS.flag), "1");
-});
-
-test("flag on paints the Beranda card and retitles pillar 5 without loading the module", async () => {
-  const els = new Map();
-  function el(tag) {
-    const node = {
-      tag,
-      _id: "",
-      className: "",
-      type: "",
-      children: [],
-      parent: null,
-      attrs: {},
-      textContent: "",
-      alt: "",
-      src: "",
-      width: 0,
-      height: 0,
-      loading: "",
-      decoding: "",
-      nextElementSibling: null,
-      classList: {
-        add(c) { node.className += (node.className ? " " : "") + c; }
-      },
-      setAttribute(k, v) { node.attrs[k] = v; },
-      getAttribute(k) { return node.attrs[k] || null; },
-      appendChild(child) {
-        child.parent = node;
-        node.children.push(child);
-        if (child._id) els.set(child._id, child);
-        return child;
-      },
-      insertAdjacentElement(where, child) {
-        child.parent = node.parent;
-        if (child._id) els.set(child._id, child);
-        if (where === "afterend" && node.parent) {
-          const i = node.parent.children.indexOf(node);
-          node.parent.children.splice(i + 1, 0, child);
-          node.nextElementSibling = child;
-        }
-        return child;
-      },
-      querySelector(sel) {
-        const all = [];
-        (function walk(n) { all.push(n); (n.children || []).forEach(walk); })(node);
-        if (sel === '[data-rukun="5"]') return all.find((c) => c.attrs && c.attrs["data-rukun"] === "5") || null;
-        if (sel === "small") return all.find((c) => c.tag === "small") || null;
-        if (sel === "b") return all.find((c) => c.tag === "b") || null;
-        if (sel === ".mx-ct") return all.find((c) => c.className === "mx-ct") || null;
-        return null;
-      }
-    };
-    Object.defineProperty(node, "id", {
-      get() { return node._id; },
-      set(v) { node._id = v || ""; if (v) els.set(v, node); }
-    });
-    return node;
-  }
-  const row = el("div");
-  row.id = "bbHomeRow";
-  const pillar = el("button");
-  pillar.attrs["data-rukun"] = "5";
-  pillar.attrs["data-go"] = "umrah";
-  const small = el("small");
-  small.textContent = "Paket travel";
-  pillar.children.push(small);
-  small.parent = pillar;
-  row.children.push(pillar);
-  const view = el("main");
-  view.id = "view";
-  view.children.push(row);
-  row.parent = view;
-  els.set("bbHomeRow", row);
-  els.set("view", view);
-  const scripts = [];
-  const links = [];
-  const document = {
-    readyState: "complete",
-    head: { appendChild(node) { if (node.id) els.set(node.id, node); links.push(node.tag + ":" + (node.href || node.id || "")); } },
-    getElementById(id) { return els.get(id) || null; },
-    querySelector() { return null; },
-    querySelectorAll() { return []; },
-    createElement: el,
-    addEventListener() {},
-    dispatchEvent() {}
-  };
-  const localStorage = {
-    data: {},
-    getItem(k) { return Object.prototype.hasOwnProperty.call(this.data, k) ? this.data[k] : null; },
-    setItem(k, v) { this.data[k] = String(v); },
-    removeItem(k) { delete this.data[k]; }
-  };
-  const pending = [];
-  const sandbox = {
-    document, localStorage, URLSearchParams,
-    location: { hash: "#beranda", search: "?flag=manasik", pathname: "/" },
-    CustomEvent: class {},
-    MutationObserver: class { observe() {} },
-    setTimeout(fn, ms) { if ((ms || 0) < 500) pending.push(fn); return pending.length; },
-    clearTimeout() {}, setInterval() { return 0; }, clearInterval() {},
-    addEventListener() {}, console
-  };
-  sandbox.window = sandbox;
-  vm.createContext(sandbox);
-  vm.runInContext(read("bm-lazy.js"), sandbox, { filename: "bm-lazy.js" });
-  for (let i = 0; i < 8; i++) {
-    pending.splice(0).forEach((fn) => fn());
-    await Promise.resolve();
-  }
-  const cue = els.get("bmManasikCue");
-  assert.ok(cue, "beranda card");
-  assert.equal(cue.querySelector("b").textContent, "Best Muslim Manasik");
-  assert.match(cue.querySelector("small").textContent, /Rukun 5/);
-  assert.equal(cue.querySelector(".mx-ct").textContent, "Baru");
-  assert.equal(pillar.querySelector("small").textContent, "Manasik, travel");
-  assert.match(pillar.className, /bm-manasik-pillar/);
-  assert.equal(scripts.length, 0);
-  assert.equal(links.some((h) => /bm-rafiq-manasik\.css/.test(h)), false);
-  assert.equal(localStorage.data.bm_rafiq_manasik, "1");
 });

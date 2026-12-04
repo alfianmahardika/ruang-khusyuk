@@ -1,8 +1,8 @@
 /*! Best Muslim — keep heavy features off the first paint.
  *  Home cards (Hari ini, growth) start after window load.
  *  Jejak Nur, the guide, and admin load the first time their page opens.
- *  Best Muslim Manasik registers only when the dev flag is on.
- *  Its script loads only when the hub is opened, not on Beranda. */
+ *  Best Muslim Manasik registers only when the dev flag is on, and its
+ *  script loads only when #manasik is opened. */
 (function () {
   "use strict";
   var FEATS = {
@@ -120,168 +120,115 @@
     return true;
   }
 
-  function injectManasikTile() {
-    var g = document.getElementById("lnGrid");
-    if (!g || g.querySelector("[data-tile=manasik]")) return;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = g.classList.contains("k3-grid") ? "k3-tile" : "v2-tile";
-    b.setAttribute("data-tile", "manasik");
-    b.setAttribute("data-rafiq-dev", "1");
-    var ic = document.createElement("i");
-    ic.setAttribute("aria-hidden", "true");
-    ic.textContent = "▣";
-    var strong = document.createElement("b");
-    strong.textContent = "Best Muslim Manasik";
-    var small = document.createElement("small");
-    small.textContent = "dev";
-    b.appendChild(ic);
-    b.appendChild(strong);
-    b.appendChild(small);
-    g.appendChild(b);
+  function entryLang() {
+    try {
+      var raw = JSON.parse(localStorage.getItem("rk_lang") || '"id"');
+      return raw === "ar" ? "ar" : "id";
+    } catch (e) { return "id"; }
   }
 
-  function watchManasikEntry() {
+  function entryCopy() {
+    if (entryLang() === "ar") {
+      return { sub: "المناسك، السفر", title: "مناسك بست مسلم", lead: "من الركن ٥: مناسك الحج والعمرة وباقات السفر.", badge: "جديد" };
+    }
+    return { sub: "Manasik, travel", title: "Best Muslim Manasik", lead: "Buka lewat Rukun 5 (Haji/Umrah): Manasik Haji, Manasik Umrah, dan Paket travel.", badge: "Baru" };
+  }
+
+  function entryCss() {
+    if (document.getElementById("bmManasikEntryCss")) return;
+    var st = document.createElement("style");
+    st.id = "bmManasikEntryCss";
+    st.textContent = "#bmManasikCard.mx-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(201,162,74,.14),rgba(201,162,74,.03)),var(--glass);text-align:start;width:100%;color:var(--fg);font:inherit;cursor:pointer}#bmManasikCard b{display:block;font-size:15px;font-weight:800;color:#f7eedb}#bmManasikCard small{display:block;font-size:12.5px;color:var(--fg3);margin-top:2px;line-height:1.35}#bmManasikCard .mx-i{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;border:1px solid var(--line2);background:var(--glass2)}#bmManasikCard img{width:36px;height:36px;display:block}#bmManasikCard .mx-ct{margin-inline-start:auto;display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:9px;background:linear-gradient(180deg,#e6c77a,#c9a24a);color:#1a1208;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#bbHomeRow .mx-hl{position:relative}#bbHomeRow .mx-hl i{box-shadow:0 0 0 2px rgba(230,199,122,.55),0 0 18px rgba(230,199,122,.35);border-radius:18px}#bbHomeRow .mx-hl small{color:#e6c77a}";
+    document.head.appendChild(st);
+  }
+
+  function armCardIcon(img) {
+    if (!img || img.getAttribute("src")) return;
+    var kick = function () { img.src = "manasik/ikon/manasik.webp"; };
+    if (document.readyState === "complete" && window.requestIdleCallback) requestIdleCallback(kick);
+    else window.addEventListener("load", function () { setTimeout(kick, 1); });
+  }
+
+  var decorating = false;
+  function decorateEntry() {
+    if (decorating || !rafiqFlagOn()) return;
+    decorating = true;
+    try { decorateEntryNow(); } finally { decorating = false; }
+  }
+  function decorateEntryNow() {
+    entryCss();
+    var L = entryCopy();
+    var btn = document.querySelector('#bbHomeRow [data-rukun="5"]');
+    if (btn) {
+      var small = btn.querySelector("small");
+      if (small && small.textContent !== L.sub) small.textContent = L.sub;
+      if (btn.getAttribute("data-go") !== "manasik") btn.setAttribute("data-go", "manasik");
+      if (!btn.classList.contains("mx-hl")) btn.classList.add("mx-hl");
+      var aria = "Rukun 5: Haji/Umrah · " + L.sub;
+      if (btn.getAttribute("aria-label") !== aria) btn.setAttribute("aria-label", aria);
+    }
+    var row = document.getElementById("bbHomeRow");
+    if (!row || !row.parentNode) return;
+    var card = document.getElementById("bmManasikCard");
+    if (!card) {
+      card = document.createElement("button");
+      card.type = "button";
+      card.id = "bmManasikCard";
+      card.className = "mx-row";
+      card.setAttribute("data-go", "manasik");
+    }
+    row.insertAdjacentElement("afterend", card);
+    card.innerHTML = '<span class="mx-i"><img alt="" width="36" height="36" decoding="async"></span><span style="flex:1"><b></b><small></small></span><span class="mx-ct"></span>';
+    card.querySelector("b").textContent = L.title;
+    card.querySelector("small").textContent = L.lead;
+    card.querySelector(".mx-ct").textContent = L.badge;
+    armCardIcon(card.querySelector("img"));
+  }
+
+  function patchHome() {
+    var KR = window.KusyuRukun;
+    if (!KR || typeof KR.homeRow !== "function") return false;
+    if (!KR.homeRow._bmMan) {
+      var inner = KR.homeRow;
+      function wrapped() {
+        var out = inner.apply(this, arguments);
+        decorateEntry();
+        return out;
+      }
+      wrapped._bmMan = 1;
+      KR.homeRow = wrapped;
+    }
+    decorateEntry();
+    return true;
+  }
+
+  function watchEntry() {
+    var n = 0;
     function arm() {
-      var host = document.getElementById("page-lainnya");
-      if (!host) return false;
-      injectManasikTile();
-      if (host._rmWatch) return true;
-      host._rmWatch = 1;
-      try {
-        new MutationObserver(function () { injectManasikTile(); }).observe(host, { childList: true, subtree: true });
-      } catch (e) {}
+      patchHome();
+      var row = document.getElementById("bbHomeRow");
+      if (!row) return false;
+      decorateEntry();
+      if (!row._bmManWatch) {
+        row._bmManWatch = 1;
+        try {
+          new MutationObserver(function () { decorateEntry(); }).observe(row, { childList: true, subtree: true });
+        } catch (e) {}
+      }
       return true;
     }
-    if (arm()) return;
-    var n = 0;
-    var timer = setInterval(function () {
+    (function retry() {
+      if (arm() || n > 40) return;
       n += 1;
-      if (arm() || n > 20) clearInterval(timer);
-    }, 300);
+      setTimeout(retry, 50);
+    })();
+    document.addEventListener("rk:lang", function () { decorateEntry(); });
   }
 
   function openManasik() {
     ensure("manasik").then(function () {
-      if (window.BmRafiqManasik && window.BmRafiqManasik.open) window.BmRafiqManasik.open("hub");
+      if (window.BmRafiqManasik && window.BmRafiqManasik.open) window.BmRafiqManasik.open();
     }).catch(function () {});
-  }
-
-  var ENTRY_CSS = "#bmManasikCue{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:20px;border:1px solid var(--line2,rgba(230,199,122,.38));background:linear-gradient(160deg,rgba(201,162,74,.14),rgba(201,162,74,.03)),var(--glass);color:var(--fg);font:inherit;text-align:start;cursor:pointer}" +
-    "#bmManasikCue .mx-i{position:relative;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;background:radial-gradient(110% 100% at 30% 10%,rgba(255,244,200,.20),rgba(230,199,122,.07) 55%,transparent),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--glass2);border:1px solid var(--line2,rgba(230,199,122,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 14px rgba(0,0,0,.22)}" +
-    "#bmManasikCue img{width:36px;height:36px;display:block;object-fit:contain}" +
-    "#bmManasikCue b{display:block;font-size:15px;font-weight:800;color:#f7eedb}" +
-    "#bmManasikCue small{display:block;font-size:12.5px;color:var(--fg3);margin-top:2px;line-height:1.35;font-weight:500}" +
-    "#bmManasikCue .mx-ct{margin-inline-start:auto;display:inline-flex;align-items:center;height:18px;padding:0 8px;border-radius:9px;background:linear-gradient(180deg,#e6c77a,#c9a24a);color:#1a1208;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex:none}" +
-    "#bbHomeRow .bm-manasik-pillar small{color:#e6c77a}" +
-    "#bbHomeRow .bm-manasik-pillar i{box-shadow:0 0 0 2px rgba(230,199,122,.55),0 0 18px rgba(230,199,122,.35)!important;border-color:#e6c77a!important}";
-
-  function shellLang() {
-    try {
-      var raw = localStorage.getItem("rk_lang");
-      return raw && JSON.parse(raw) === "ar" ? "ar" : "id";
-    } catch (e) {
-      return "id";
-    }
-  }
-
-  function entryCopy() {
-    if (shellLang() === "ar") {
-      return {
-        title: "مناسك بست مسلم",
-        sub: "افتح من الركن ٥ (الحج والعمرة): مناسك الحج، مناسك العمرة، وباقات السفر.",
-        badge: "جديد",
-        pillar: "مناسك، سفر",
-        aria: "الركن ٥: الحج والعمرة · مناسك وباقات السفر"
-      };
-    }
-    return {
-      title: "Best Muslim Manasik",
-      sub: "Buka lewat Rukun 5 (Haji/Umrah): Manasik Haji, Manasik Umrah, dan Paket travel.",
-      badge: "Baru",
-      pillar: "Manasik, travel",
-      aria: "Rukun 5: Haji/Umrah · Manasik dan paket travel"
-    };
-  }
-
-  function injectEntryCss() {
-    if (document.getElementById("bmManasikEntryCss")) return;
-    var st = document.createElement("style");
-    st.id = "bmManasikEntryCss";
-    st.textContent = ENTRY_CSS;
-    document.head.appendChild(st);
-  }
-
-  function paintManasikEntry() {
-    if (!rafiqFlagOn()) return;
-    injectEntryCss();
-    var copy = entryCopy();
-    var row = document.getElementById("bbHomeRow");
-    if (row) {
-      var pillar = row.querySelector('[data-rukun="5"]');
-      if (pillar) {
-        pillar.classList.add("bm-manasik-pillar");
-        var small = pillar.querySelector("small");
-        if (small && small.textContent !== copy.pillar) small.textContent = copy.pillar;
-        if (pillar.getAttribute("aria-label") !== copy.aria) pillar.setAttribute("aria-label", copy.aria);
-      }
-      var existingCue = document.getElementById("bmManasikCue");
-      if (existingCue && row.nextElementSibling !== existingCue) row.insertAdjacentElement("afterend", existingCue);
-      if (!document.getElementById("bmManasikCue")) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = "bmManasikCue";
-        btn.setAttribute("data-bm-manasik-open", "1");
-        var ic = document.createElement("span");
-        ic.className = "mx-i";
-        var img = document.createElement("img");
-        img.src = "manasik/ikon/manasik.webp";
-        img.alt = "";
-        img.width = 36;
-        img.height = 36;
-        img.loading = "lazy";
-        img.decoding = "async";
-        ic.appendChild(img);
-        var tx = document.createElement("span");
-        var b = document.createElement("b");
-        b.textContent = copy.title;
-        var sm = document.createElement("small");
-        sm.textContent = copy.sub;
-        tx.appendChild(b);
-        tx.appendChild(sm);
-        var badge = document.createElement("span");
-        badge.className = "mx-ct";
-        badge.textContent = copy.badge;
-        btn.appendChild(ic);
-        btn.appendChild(tx);
-        btn.appendChild(badge);
-        row.insertAdjacentElement("afterend", btn);
-      } else {
-        var cue = document.getElementById("bmManasikCue");
-        var title = cue.querySelector("b");
-        var sub = cue.querySelector("small");
-        var badgeEl = cue.querySelector(".mx-ct");
-        if (title && title.textContent !== copy.title) title.textContent = copy.title;
-        if (sub && sub.textContent !== copy.sub) sub.textContent = copy.sub;
-        if (badgeEl && badgeEl.textContent !== copy.badge) badgeEl.textContent = copy.badge;
-      }
-    }
-  }
-
-  function watchHomeEntry() {
-    function arm() {
-      paintManasikEntry();
-      var view = document.getElementById("view");
-      if (!view || view._bmManasikWatch) return !!document.getElementById("bbHomeRow");
-      view._bmManasikWatch = 1;
-      try {
-        new MutationObserver(function () { paintManasikEntry(); }).observe(view, { childList: true, subtree: true });
-      } catch (e) {}
-      return !!document.getElementById("bbHomeRow");
-    }
-    arm();
-    setTimeout(arm, 0);
-    setTimeout(arm, 400);
   }
 
   function boot() {
@@ -289,22 +236,7 @@
     /* Nav and other modules wrap go on DOMContentLoaded and again ~800ms later. Stay outside that chain. */
     setTimeout(wrapGo, 1200);
     if (rafiqFlagOn()) {
-      watchManasikEntry();
-      watchHomeEntry();
-      document.addEventListener("click", function (e) {
-        if (!rafiqFlagOn() || !e.target || !e.target.closest) return;
-        var pillar = e.target.closest('#bbHomeRow [data-rukun="5"]');
-        var cue = e.target.closest("[data-bm-manasik-open]");
-        var tile = e.target.closest("[data-tile=manasik]");
-        if (!pillar && !cue && !tile) return;
-        e.preventDefault();
-        e.stopPropagation();
-        openManasik();
-      }, true);
-      document.addEventListener("click", function (e) {
-        if (!e.target || !e.target.closest) return;
-        if (e.target.closest("[data-l]")) setTimeout(paintManasikEntry, 80);
-      });
+      watchEntry();
       if (rafiqHashAtBoot === "manasik") setTimeout(openManasik, 0);
       window.addEventListener("hashchange", function () {
         if (!rafiqFlagOn()) return;
