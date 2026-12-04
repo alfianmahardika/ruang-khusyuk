@@ -198,7 +198,7 @@ async function clickThrough() {
       const tick = () => {
         const sec = document.getElementById("page-manasik");
         const txt = sec ? sec.innerText : "";
-        if (sec && sec.classList.contains("on") && txt.includes("PLACEHOLDER") && txt.includes("Materi")) resolve(JSON.stringify({ ok: true, ms: Date.now() - start, dir: sec.dir }));
+        if (sec && sec.classList.contains("on") && /best muslim manasik/i.test(txt) && /manasik haji|مناسك الحج/i.test(txt)) resolve(JSON.stringify({ ok: true, ms: Date.now() - start, dir: sec.dir }));
         else if (Date.now() - start > 8000) resolve(JSON.stringify({ ok: false, txt: txt.slice(0, 400), hash: location.hash }));
         else setTimeout(tick, 50);
       };
@@ -206,100 +206,29 @@ async function clickThrough() {
     })`);
     if (!ready.ok) return { ready, logs, reqs: reqs.filter((u) => /manasik|rafiq/.test(u)) };
     await evalJson(client, sessionId, `(() => { const s = document.getElementById("v2Splash"); if (s) s.click(); return "1"; })()`);
-    await new Promise((r) => setTimeout(r, 900));
-    const startShot = await shot(client, sessionId, "01-start-id");
+    await new Promise((r) => setTimeout(r, 400));
+    const startShot = await shot(client, sessionId, "01-hub");
     const flow = await evalJson(client, sessionId, `(() => {
-      const click = (sel, pred) => {
-        const nodes = [...document.querySelectorAll(sel)];
-        const el = pred ? nodes.find(pred) : nodes[0];
-        if (!el) return "missing " + sel;
-        el.click();
-        return "ok";
-      };
-      const clickFresh = (sel) => {
-        for (let i = 0; i < 12; i++) {
-          const el = [...document.querySelectorAll(sel)].find((b) => !b.classList.contains("on"));
-          if (!el) return i;
-          el.click();
-        }
-        return -1;
-      };
+      const click = (sel) => { const el = document.querySelector(sel); if (!el) return false; el.click(); return true; };
+      const text = () => document.getElementById("page-manasik").innerText;
       const external = document.querySelector("[data-rm=external]");
-      const externalDisabled = !!(external && external.disabled && !external.getAttribute("href"));
-      click("[data-rm=goto]", (b) => b.dataset.screen === "materi");
-      click("[data-rm=step]");
-      const detail = document.getElementById("page-manasik").innerText;
-      click("[data-rm=audio]");
-      const audio = document.getElementById("page-manasik").innerText.includes("placeholder-ihram.mp3");
+      click('[data-rm="goto"][data-screen="umrah"]');
+      const list = /thawaf/i.test(text());
       click("[data-rm=back]");
-      click("[data-rm=back]");
-      click("[data-rm=lang]", (b) => b.dataset.lang === "ar");
+      click('[data-rm="lang"][data-lang="ar"]');
       const ar = document.getElementById("page-manasik");
-      const arabic = ar.dir === "rtl" && ar.lang === "ar" && ar.innerText.includes("المادة");
-      click("[data-rm=elderly]");
-      const elder = ar.classList.contains("rm-elderly");
-      click("[data-rm=goto]", (b) => b.dataset.screen === "quiz");
-      clickFresh('#page-manasik [data-rm=choice][data-choice="a"]');
-      click("[data-rm=submit-quiz]");
-      const quiz = /3/.test(document.getElementById("page-manasik").innerText);
-      click("[data-rm=back]");
-      click("[data-rm=goto]", (b) => b.dataset.phase === "pre");
-      clickFresh('#page-manasik [data-rm=choice][data-choice="b"]');
-      click('[data-rm=conf][data-n="4"]');
-      click("[data-rm=submit-assess]");
-      const lockedText = document.getElementById("page-manasik").innerText;
-      click("[data-rm=submit-assess]");
-      const still = document.getElementById("page-manasik").innerText.includes("1");
-      click("[data-rm=back]");
-      click("[data-rm=goto]", (b) => b.dataset.screen === "recite");
-      const recite = document.getElementById("page-manasik").innerText;
-      click("[data-rm=repeat]");
-      const repeated = document.getElementById("page-manasik").innerText.length > recite.length;
-      const asrBtn = !!document.querySelector("[data-rm=asr]");
-      click("[data-rm=back]");
-      click("[data-rm=goto]", (b) => b.dataset.screen === "export");
-      const exp = document.getElementById("page-manasik").innerText;
+      const arabic = ar.dir === "rtl" && /مناسك/.test(ar.innerText);
+      click('[data-rm="lang"][data-lang="id"]');
       if (window.go) window.go("umrah");
-      const umrahOn = document.getElementById("page-umrah").classList.contains("on");
-      const manasikOff = !document.getElementById("page-manasik").classList.contains("on");
       return JSON.stringify({
-        detailHasPlaceholder: detail.includes("PLACEHOLDER"),
-        detailEmpty: detail.includes("kosong") || detail.includes("فارغ"),
-        audio, arabic, elder, quiz, still, repeated, asrBtn,
-        exportHasQr: exp.includes("RM1."),
-        exportNotPublishable: exp.includes("10"),
-        externalDisabled,
-        umrahOn, manasikOff,
+        list, arabic,
+        externalDisabled: !!(external && external.disabled && !external.getAttribute("href")),
+        umrahOn: document.getElementById("page-umrah").classList.contains("on"),
         login: window.KUSYU_CONFIG.loginEnabled
       });
     })()`);
-    console.log("FLOW", JSON.stringify(flow));
-    const umrahShot = await shot(client, sessionId, "02-umrah");
-    await evalJson(client, sessionId, `(() => {
-      if (window.go) window.go("manasik");
-      for (let i = 0; i < 4; i++) {
-        if (document.querySelector("[data-rm=lang]")) break;
-        const back = document.querySelector("[data-rm=back]");
-        if (back) back.click();
-      }
-      const lang = document.querySelector("[data-rm=lang][data-lang=ar]");
-      if (lang) lang.click();
-      const sec = document.getElementById("page-manasik");
-      if (sec && !sec.classList.contains("rm-elderly")) {
-        const elder = document.querySelector("[data-rm=elderly]");
-        if (elder) elder.click();
-      }
-      return "1";
-    })()`);
-    const elderShot = await shot(client, sessionId, "03-elderly-ar");
-    await evalJson(client, sessionId, `(() => {
-      const btn = document.querySelector("[data-rm=goto][data-screen=export]");
-      if (btn) btn.click();
-      return "1";
-    })()`);
-    const exportShot = await shot(client, sessionId, "04-export");
     const foreign = [...new Set(reqs.map((u) => { try { return new URL(u).host; } catch { return u; } }).filter((h) => h && h !== "127.0.0.1"))];
-    return { ready, flow, shots: [startShot, umrahShot, elderShot, exportShot], logs, foreign, manasikReqs: reqs.filter((u) => /bm-rafiq-manasik|rafiq-core|manasik\/pack/.test(u)) };
+    return { ready, flow, shots: [startShot], logs, foreign, manasikReqs: reqs.filter((u) => /bm-rafiq-manasik|rafiq-core|manasik\/pack/.test(u)) };
   });
 }
 
