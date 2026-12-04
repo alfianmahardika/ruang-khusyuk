@@ -29,7 +29,7 @@
   padding:9px 10px;border-radius:10px;cursor:pointer;text-align:start;
 }
 .bm-lang-item:hover,.bm-lang-item:focus-visible{background:rgba(217,184,106,.14);outline:0}
-.bm-lang-item.on{background:rgba(217,184,106,.18);color:var(--gold2,#f0d79a)}
+.bm-lang-item.on{background:rgba(217,184,106,.18);color:var(--gold2,var(--bm-gold-300))}
 .bm-lang-item .bm-flag{width:22px;height:22px;border-radius:999px;overflow:hidden;flex:none}
 .bm-lang-item .bm-flag svg{width:100%;height:100%;display:block}
 .bm-lang-item span{flex:1;min-width:0}
@@ -46,7 +46,7 @@
 #bmAuthHdrBtn{
   appearance:none;width:34px;height:34px;min-width:34px;padding:0;margin:0;
   border-radius:999px;border:1px solid rgba(217,184,106,.4);
-  background:rgba(217,184,106,.16);color:var(--gold2,#f0d79a);
+  background:rgba(217,184,106,.16);color:var(--gold2,var(--bm-gold-300));
   font:inherit;font-size:10px;font-weight:800;letter-spacing:.02em;
   cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
   white-space:nowrap;overflow:hidden;line-height:1;flex:none;
@@ -84,7 +84,7 @@
 .bm-social-div::before,.bm-social-div::after{content:"";flex:1;height:1px;background:var(--line,rgba(255,255,255,.1))}
 
 .bm-lang-item .bm-lang-lab{flex:1;min-width:0;text-align:start}
-.bm-lang-item .bm-lang-check{width:16px;flex:none;text-align:center;color:var(--gold2,#f0d79a);font-weight:800;font-size:13px}
+.bm-lang-item .bm-lang-check{width:16px;flex:none;text-align:center;color:var(--gold2,var(--bm-gold-300));font-weight:800;font-size:13px}
 /* Settings language grid grows with many langs */
 #stLang.v2-seg{flex-wrap:wrap;max-height:none}
 #stLang.v2-seg button{flex:1 1 auto;min-width:42%}

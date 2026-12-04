@@ -11,11 +11,11 @@
   animation:bmGrUp .28s ease;position:relative;
 }
 @keyframes bmGrUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.bm-gr-sheet h3{margin:0 0 6px;font-size:1.15rem;color:#e6c77a;font-family:var(--font-display,serif)}
+.bm-gr-sheet h3{margin:0 0 6px;font-size:1.15rem;color:var(--bm-gold-300);font-family:var(--font-display,serif)}
 .bm-gr-sheet .lead{margin:0 0 12px;font-size:13px;line-height:1.45;opacity:.85}
 .bm-gr-x{
   position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:999px;
-  background:rgba(243,233,212,.1);color:#e6c77a;font-size:20px;cursor:pointer;
+  background:rgba(243,233,212,.1);color:var(--bm-gold-300);font-size:20px;cursor:pointer;
 }
 .bm-gr-preview{
   width:100%;aspect-ratio:9/16;max-height:42vh;object-fit:contain;border-radius:14px;
@@ -31,7 +31,7 @@
   margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(217,184,106,.22);
   background:rgba(217,184,106,.07);
 }
-.bm-gr-invite .code{font-weight:800;color:#e6c77a;letter-spacing:.04em}
+.bm-gr-invite .code{font-weight:800;color:var(--bm-gold-300);letter-spacing:.04em}
 .bm-gr-badge{
   display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:999px;
   background:rgba(126,201,173,.14);border:1px solid rgba(126,201,173,.35);color:#9ee0c4;
@@ -44,7 +44,7 @@
   box-shadow:0 12px 32px rgba(0,0,0,.4);display:none;
 }
 .bm-gr-banner.on{display:block;animation:bmGrUp .25s ease}
-.bm-gr-banner b{display:block;color:#e6c77a;font-size:13px;margin-bottom:2px}
+.bm-gr-banner b{display:block;color:var(--bm-gold-300);font-size:13px;margin-bottom:2px}
 .bm-gr-banner p{margin:0;font-size:12.5px;line-height:1.4;opacity:.9}
 .bm-gr-banner .row{display:flex;gap:8px;margin-top:10px}
 .bm-gr-banner .row .btn{flex:1;font-size:12px;padding:8px}
