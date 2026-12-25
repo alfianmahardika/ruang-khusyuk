@@ -95,5 +95,10 @@
   "auth.apple.soon": "完成 Apple Developer 配置后即可启用 Apple 登录。",
   "auth.social.err": "登录失败。请重试或使用邮箱。",
   "nav.jamaah": "贾马阿",
-  "nav.profil": "个人资料"
+  "nav.profil": "个人资料",
+  "update.title": "新版本已就绪 ⚡",
+  "update.body.force": "我们为 Best Muslim 加入了重要改进。请更新到最新版本后继续使用。",
+  "update.body.soft": "我们为 Best Muslim 加入了重要改进。立即更新，让每日功修保持顺畅。",
+  "update.later": "稍后再说",
+  "update.play": "前往 Google Play 获取"
 }

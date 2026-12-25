@@ -95,5 +95,10 @@
   "auth.apple.soon": "La connexion Apple s'activera après configuration Apple Developer.",
   "auth.social.err": "Échec de connexion. Réessayez ou utilisez l'e-mail.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profil"
+  "nav.profil": "Profil",
+  "update.title": "Une nouvelle version est prête ⚡",
+  "update.body.force": "Nous avons ajouté des améliorations importantes à Best Muslim. Veuillez mettre à jour vers la dernière version pour continuer.",
+  "update.body.soft": "Nous avons ajouté des améliorations importantes à Best Muslim. Mettez à jour maintenant pour un culte quotidien plus fluide.",
+  "update.later": "Plus tard",
+  "update.play": "Disponible sur Google Play"
 }

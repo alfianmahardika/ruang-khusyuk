@@ -95,5 +95,10 @@
   "auth.apple.soon": "L'accesso Apple si attiverà dopo la configurazione Apple Developer.",
   "auth.social.err": "Accesso non riuscito. Riprova o usa l'email.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profilo"
+  "nav.profil": "Profilo",
+  "update.title": "È pronta una nuova versione ⚡",
+  "update.body.force": "Abbiamo aggiunto miglioramenti importanti a Best Muslim. Aggiorna all'ultima versione per continuare.",
+  "update.body.soft": "Abbiamo aggiunto miglioramenti importanti a Best Muslim. Aggiorna ora così la pratica quotidiana resta fluida.",
+  "update.later": "Più tardi",
+  "update.play": "Disponibile su Google Play"
 }

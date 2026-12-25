@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple साइन इन Apple Developer सेटअप के बाद सक्रिय होगा।",
   "auth.social.err": "साइन इन विफल। फिर कोशिश करें या ईमेल उपयोग करें।",
   "nav.jamaah": "जमाअत",
-  "nav.profil": "प्रोफ़ाइल"
+  "nav.profil": "प्रोफ़ाइल",
+  "update.title": "नया संस्करण तैयार है ⚡",
+  "update.body.force": "हमने Best Muslim में महत्वपूर्ण सुधार जोड़े हैं। जारी रखने के लिए कृपया नवीनतम संस्करण में अपडेट करें।",
+  "update.body.soft": "हमने Best Muslim में महत्वपूर्ण सुधार जोड़े हैं। दैनिक इबादत सहज रखने के लिए अभी अपडेट करें।",
+  "update.later": "बाद में",
+  "update.play": "Google Play से प्राप्त करें"
 }

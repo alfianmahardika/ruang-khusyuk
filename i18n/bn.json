@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple প্রবেশ Apple Developer সেটআপের পর সক্রিয় হবে।",
   "auth.social.err": "প্রবেশ ব্যর্থ। আবার চেষ্টা করুন বা ইমেইল ব্যবহার করুন।",
   "nav.jamaah": "জামাআহ",
-  "nav.profil": "প্রোফাইল"
+  "nav.profil": "প্রোফাইল",
+  "update.title": "নতুন সংস্করণ প্রস্তুত ⚡",
+  "update.body.force": "Best Muslim-এ গুরুত্বপূর্ণ উন্নতি যোগ করা হয়েছে। চালিয়ে যেতে অনুগ্রহ করে সর্বশেষ সংস্করণে আপডেট করুন।",
+  "update.body.soft": "Best Muslim-এ গুরুত্বপূর্ণ উন্নতি যোগ করা হয়েছে। দৈনন্দিন ইবাদত সহজ রাখতে এখনই আপডেট করুন।",
+  "update.later": "পরে",
+  "update.play": "Google Play থেকে নিন"
 }

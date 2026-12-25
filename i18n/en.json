@@ -95,5 +95,10 @@
   "auth.apple.soon": "Sign in with Apple will activate once Apple Developer is configured.",
   "auth.social.err": "Sign-in failed. Try again or use email.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profile"
+  "nav.profil": "Profile",
+  "update.title": "A new version is ready ⚡",
+  "update.body.force": "We've added important improvements to Best Muslim. Please update to the latest version to continue.",
+  "update.body.soft": "We've added important improvements to Best Muslim. Update now so daily worship stays smooth.",
+  "update.later": "Later",
+  "update.play": "Get it on Google Play"
 }

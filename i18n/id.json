@@ -95,5 +95,10 @@
   "auth.apple.soon": "Masuk dengan Apple akan segera aktif setelah konfigurasi Apple Developer.",
   "auth.social.err": "Gagal masuk. Coba lagi atau gunakan email.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profil"
+  "nav.profil": "Profil",
+  "update.title": "Versi baru sudah siap ⚡",
+  "update.body.force": "Kami menambahkan perbaikan penting di Best Muslim. Silakan perbarui ke versi terbaru untuk melanjutkan.",
+  "update.body.soft": "Kami menambahkan perbaikan penting di Best Muslim. Perbarui sekarang agar ibadah harian tetap lancar.",
+  "update.later": "Nanti saja",
+  "update.play": "Dapatkan di Google Play"
 }

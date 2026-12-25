@@ -1,0 +1,69 @@
+/* Best Muslim — in-app Play Store update modal (Android native only) */
+.bm-upd{
+  position:fixed;inset:0;z-index:100000;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));
+  background:rgba(6,8,12,.62);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .28s ease;
+}
+.bm-upd.on{opacity:1;pointer-events:auto}
+.bm-upd-card{
+  width:min(360px,100%);
+  background:#fff;
+  color:#1a1a1a;
+  border-radius:28px;
+  padding:18px 18px 20px;
+  box-shadow:0 28px 70px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.4);
+  text-align:center;
+  transform:translateY(14px) scale(.97);
+  transition:transform .28s ease;
+}
+.bm-upd.on .bm-upd-card{transform:none}
+.bm-upd-hero{
+  position:relative;overflow:hidden;
+  height:168px;border-radius:22px;margin:0 0 18px;
+  background:
+    radial-gradient(120px 80px at 50% 18%,rgba(255,255,255,.95),transparent 70%),
+    radial-gradient(180px 120px at 80% 90%,rgba(217,184,106,.28),transparent 70%),
+    linear-gradient(180deg,#f7f1e4 0%,#eef6f2 48%,#f8f4ec 100%);
+}
+.bm-upd-hero svg{display:block;width:100%;height:100%}
+.bm-upd-title{
+  margin:0 8px 8px;
+  font-family:var(--font-body,"Manrope",system-ui,sans-serif) !important;
+  font-size:22px !important;line-height:1.25;font-weight:800 !important;
+  letter-spacing:-.02em;color:#161616 !important;
+}
+.bm-upd-body{
+  margin:0 10px 18px;
+  font-size:14.5px;line-height:1.5;font-weight:500;
+  color:#6b6b6b !important;
+}
+.bm-upd-play{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:52px;border:0;border-radius:12px;
+  background:#111;color:#fff;cursor:pointer;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.55);
+}
+.bm-upd-play:active{transform:scale(.985)}
+.bm-upd-play svg{flex:0 0 auto}
+.bm-upd-play-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.bm-upd-play-kicker{
+  font-size:9px;letter-spacing:.12em;font-weight:700;opacity:.92;
+}
+.bm-upd-play-name{
+  font-size:18px;font-weight:700;letter-spacing:.01em;
+  font-family:var(--font-body,"Manrope",system-ui,sans-serif);
+}
+.bm-upd-later{
+  display:block;width:100%;margin-top:10px;
+  border:0;background:transparent;cursor:pointer;
+  color:#6b6b6b;font-size:14.5px;font-weight:700;
+  padding:10px 8px;border-radius:10px;
+}
+.bm-upd-later:active{background:rgba(0,0,0,.04)}
+html[dir=rtl] .bm-upd-play-copy{align-items:flex-end}
+@media (prefers-reduced-motion:reduce){
+  .bm-upd,.bm-upd-card{transition:none}
+}

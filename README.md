@@ -9,3 +9,7 @@ Static PWA (single `index.html`, no build step) — daily ibadah checklist with 
 Source files `build.py`, `addon.js`, `addon.css`, `harian.html` regenerate `index.html` from the v2 artifact export (optional; can be omitted from the repo).
 
 Audio: Mishary Rashid Alafasy via server8.mp3quran.net (fallback download.quranicaudio.com). Data is stored only in the browser's localStorage.
+
+## In-app update (Android Play)
+
+Native Android (`app.bestmuslim`) can show a Play Store update modal. Web and iOS stay off. Remote policy is inactive by default. See `docs/app-update.md`.

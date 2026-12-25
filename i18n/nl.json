@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple-login wordt actief na Apple Developer-setup.",
   "auth.social.err": "Inloggen mislukt. Probeer opnieuw of gebruik e-mail.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profiel"
+  "nav.profil": "Profiel",
+  "update.title": "Er is een nieuwe versie klaar ⚡",
+  "update.body.force": "We hebben belangrijke verbeteringen toegevoegd aan Best Muslim. Werk bij naar de nieuwste versie om door te gaan.",
+  "update.body.soft": "We hebben belangrijke verbeteringen toegevoegd aan Best Muslim. Werk nu bij zodat de dagelijkse aanbidding soepel blijft.",
+  "update.later": "Later",
+  "update.play": "Downloaden via Google Play"
 }

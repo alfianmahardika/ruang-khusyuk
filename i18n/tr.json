@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple ile giriş, Apple Developer yapılandırılınca etkinleşir.",
   "auth.social.err": "Giriş başarısız. Tekrar deneyin veya e-posta kullanın.",
   "nav.jamaah": "Cemaat",
-  "nav.profil": "Profil"
+  "nav.profil": "Profil",
+  "update.title": "Yeni sürüm hazır ⚡",
+  "update.body.force": "Best Muslim'e önemli iyileştirmeler ekledik. Devam etmek için lütfen en son sürüme güncelleyin.",
+  "update.body.soft": "Best Muslim'e önemli iyileştirmeler ekledik. Günlük ibadetinizin aksamaması için şimdi güncelleyin.",
+  "update.later": "Daha sonra",
+  "update.play": "Google Play'den edinin"
 }

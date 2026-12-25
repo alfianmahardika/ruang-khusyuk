@@ -95,5 +95,10 @@
   "auth.apple.soon": "ورود با Apple پس از پیکربندی Apple Developer فعال می‌شود.",
   "auth.social.err": "ورود ناموفق. دوباره تلاش کنید یا از ایمیل استفاده کنید.",
   "nav.jamaah": "جماعت",
-  "nav.profil": "پروفایل"
+  "nav.profil": "پروفایل",
+  "update.title": "نسخه جدید آماده است ⚡",
+  "update.body.force": "بهبودهای مهمی به Best Muslim افزوده‌ایم. برای ادامه لطفاً به آخرین نسخه به‌روزرسانی کنید.",
+  "update.body.soft": "بهبودهای مهمی به Best Muslim افزوده‌ایم. برای عبادت روزانه روان، همین حالا به‌روزرسانی کنید.",
+  "update.later": "بعداً",
+  "update.play": "دریافت از Google Play"
 }

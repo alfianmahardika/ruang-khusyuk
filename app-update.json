@@ -1,0 +1,22 @@
+{
+  "platform": "android",
+  "min_required_version": "1.0.0",
+  "min_required_version_code": 1,
+  "latest_version": "1.0.133",
+  "latest_version_code": 133,
+  "force_update": false,
+  "title": "",
+  "message": "",
+  "store_url": "https://play.google.com/store/apps/details?id=app.bestmuslim",
+  "is_active": false,
+  "ios": {
+    "platform": "ios",
+    "is_active": false,
+    "min_required_version": "1.0.133",
+    "min_required_version_code": 133,
+    "latest_version": "1.0.133",
+    "latest_version_code": 133,
+    "force_update": false,
+    "store_url": ""
+  }
+}
