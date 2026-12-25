@@ -22,13 +22,26 @@
 .bm-upd.on .bm-upd-card{transform:none}
 .bm-upd-hero{
   position:relative;overflow:hidden;
-  height:168px;border-radius:22px;margin:0 0 18px;
+  height:148px;border-radius:22px;margin:0 0 18px;
+  display:flex;align-items:center;justify-content:center;
   background:
-    radial-gradient(120px 80px at 50% 18%,rgba(255,255,255,.95),transparent 70%),
-    radial-gradient(180px 120px at 80% 90%,rgba(217,184,106,.28),transparent 70%),
+    radial-gradient(140px 90px at 50% 28%,rgba(255,255,255,.96),transparent 72%),
+    radial-gradient(180px 120px at 82% 92%,rgba(15,61,46,.10),transparent 70%),
     linear-gradient(180deg,#f7f1e4 0%,#eef6f2 48%,#f8f4ec 100%);
 }
-.bm-upd-hero svg{display:block;width:100%;height:100%}
+.bm-upd-hero-stage{
+  display:flex;align-items:center;justify-content:center;
+  width:min(292px,90%);
+  min-height:78px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:linear-gradient(180deg,#14523c 0%,#0f3d2e 100%);
+  box-shadow:0 10px 24px -16px rgba(15,61,46,.55), inset 0 0 0 1px rgba(232,200,120,.28);
+}
+.bm-upd-logo{
+  display:block;width:100%;height:auto;max-height:46px;
+  object-fit:contain;object-position:center;
+}
 .bm-upd-title{
   margin:0 8px 8px;
   font-family:var(--font-body,"Manrope",system-ui,sans-serif) !important;

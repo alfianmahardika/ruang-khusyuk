@@ -164,6 +164,13 @@ assert.match(html, /bm-app-update\.js/);
 assert.match(html, /bm-app-update-config\.js/);
 assert.doesNotMatch(html, /instagram/i);
 
+const updateJs = readFileSync(join(root, "bm-app-update.js"), "utf8");
+assert.match(updateJs, /wordmark-3d\.png/);
+assert.match(updateJs, /wordmark-3d\.webp/);
+assert.doesNotMatch(updateJs, /logo-3d\.(png|webp)/);
+assert.doesNotMatch(updateJs, /icon-512\.png|icon-192\.png/);
+assert.doesNotMatch(updateJs, /bmUpdGold|heroSvg/);
+
 const id = JSON.parse(readFileSync(join(root, "i18n/id.json"), "utf8"));
 assert.match(id["update.body.force"], / dan |untuk melanjutkan/);
 assert.doesNotMatch(id["update.body.force"], /&/);

@@ -311,36 +311,14 @@
     return Promise.resolve(null);
   }
 
-  function heroSvg() {
+  function heroBrand() {
     return (
-      '<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<defs>' +
-          '<linearGradient id="bmUpdGold" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#f0d79a"/><stop offset="1" stop-color="#b8933f"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="bmUpdGreen" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="#1f6b52"/><stop offset="1" stop-color="#0f3d2e"/>' +
-          '</linearGradient>' +
-          '<radialGradient id="bmUpdGlow" cx="50%" cy="40%" r="55%">' +
-            '<stop offset="0" stop-color="#fff" stop-opacity=".9"/>' +
-            '<stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
-          '</radialGradient>' +
-        '</defs>' +
-        '<rect width="360" height="168" fill="url(#bmUpdGlow)"/>' +
-        '<g fill="#d7c7a4" opacity=".35">' +
-          '<circle cx="28" cy="24" r="2"/><circle cx="52" cy="24" r="2"/><circle cx="76" cy="24" r="2"/><circle cx="100" cy="24" r="2"/>' +
-          '<circle cx="260" cy="24" r="2"/><circle cx="284" cy="24" r="2"/><circle cx="308" cy="24" r="2"/><circle cx="332" cy="24" r="2"/>' +
-          '<circle cx="28" cy="144" r="2"/><circle cx="52" cy="144" r="2"/><circle cx="308" cy="144" r="2"/><circle cx="332" cy="144" r="2"/>' +
-        '</g>' +
-        '<rect x="128" y="14" width="104" height="140" rx="18" fill="#1a140c" stroke="#e6c77a" stroke-width="2"/>' +
-        '<rect x="136" y="24" width="88" height="120" rx="12" fill="#140f09"/>' +
-        '<rect x="164" y="28" width="32" height="6" rx="3" fill="#2a2116"/>' +
-        '<path d="M196 52a16 16 0 1 0 10 27 14 14 0 1 1-10-27z" fill="url(#bmUpdGold)"/>' +
-        '<rect x="148" y="86" width="64" height="28" rx="6" fill="url(#bmUpdGreen)"/>' +
-        '<path d="M148 90c10-16 54-16 64 0" fill="url(#bmUpdGreen)"/>' +
-        '<rect x="174" y="96" width="12" height="18" rx="6" fill="#f0d79a"/>' +
-        '<text x="180" y="132" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="9" font-weight="800" fill="#f0d79a">Best Muslim</text>' +
-      '</svg>'
+      '<div class="bm-upd-hero-stage">' +
+        '<picture>' +
+          '<source type="image/webp" srcset="wordmark-3d.webp">' +
+          '<img class="bm-upd-logo" src="wordmark-3d.png" width="280" height="55" alt="Best Muslim" decoding="async">' +
+        "</picture>" +
+      "</div>"
     );
   }
 
@@ -437,7 +415,7 @@
     el.setAttribute("aria-labelledby", "bmAppUpdateTitle");
     el.innerHTML =
       '<div class="bm-upd-card">' +
-        '<div class="bm-upd-hero">' + heroSvg() + "</div>" +
+        '<div class="bm-upd-hero">' + heroBrand() + "</div>" +
         '<div class="bm-upd-title" id="bmAppUpdateTitle" role="heading" aria-level="2"></div>' +
         '<p class="bm-upd-body" id="bmAppUpdateBody"></p>' +
         '<button type="button" class="bm-upd-play" id="bmAppUpdatePlay"></button>' +
