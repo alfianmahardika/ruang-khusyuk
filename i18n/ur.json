@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple سے داخلہ Apple Developer سیٹ اپ کے بعد فعال ہوگا۔",
   "auth.social.err": "داخلہ ناکام۔ دوبارہ کوشش کریں یا ای میل استعمال کریں۔",
   "nav.jamaah": "جماعت",
-  "nav.profil": "پروفائل"
+  "nav.profil": "پروفائل",
+  "update.title": "نیا ورژن تیار ہے ⚡",
+  "update.body.force": "ہم نے Best Muslim میں اہم بہتریاں شامل کی ہیں۔ جاری رکھنے کے لیے براہ کرم تازہ ترین ورژن پر اپ ڈیٹ کریں۔",
+  "update.body.soft": "ہم نے Best Muslim میں اہم بہتریاں شامل کی ہیں۔ روزمرہ عبادت آسان رکھنے کے لیے ابھی اپ ڈیٹ کریں۔",
+  "update.later": "بعد میں",
+  "update.play": "Google Play سے حاصل کریں"
 }

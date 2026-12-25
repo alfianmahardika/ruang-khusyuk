@@ -95,5 +95,10 @@
   "auth.apple.soon": "تسجيل الدخول عبر Apple سيُفعَّل بعد إعداد Apple Developer.",
   "auth.social.err": "فشل تسجيل الدخول. أعد المحاولة أو استخدم البريد.",
   "nav.jamaah": "الجماعة",
-  "nav.profil": "الملف"
+  "nav.profil": "الملف",
+  "update.title": "يتوفر إصدار جديد ⚡",
+  "update.body.force": "أضفنا تحسينات مهمة في Best Muslim. يرجى التحديث إلى أحدث إصدار للمتابعة.",
+  "update.body.soft": "أضفنا تحسينات مهمة في Best Muslim. حدّث الآن ليبقى وردك اليومي سلسًا.",
+  "update.later": "لاحقًا",
+  "update.play": "احصل عليه من Google Play"
 }

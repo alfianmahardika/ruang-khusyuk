@@ -95,5 +95,10 @@
   "auth.apple.soon": "Apple-Anmeldung wird nach Apple-Developer-Einrichtung aktiv.",
   "auth.social.err": "Anmeldung fehlgeschlagen. Erneut versuchen oder E-Mail nutzen.",
   "nav.jamaah": "Jamaah",
-  "nav.profil": "Profil"
+  "nav.profil": "Profil",
+  "update.title": "Eine neue Version ist bereit ⚡",
+  "update.body.force": "Wir haben wichtige Verbesserungen in Best Muslim ergänzt. Bitte aktualisieren Sie auf die neueste Version, um fortzufahren.",
+  "update.body.soft": "Wir haben wichtige Verbesserungen in Best Muslim ergänzt. Aktualisieren Sie jetzt, damit der tägliche Gottesdienst reibungslos bleibt.",
+  "update.later": "Später",
+  "update.play": "Bei Google Play laden"
 }

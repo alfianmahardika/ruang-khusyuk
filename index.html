@@ -187,6 +187,7 @@ window.RKHijri={parts:parts,fmt:fmt,monthYear:function(d,l){return fmt(d,l,true)
 <link rel="stylesheet" href="bm-kata-quran.css">
 <link rel="stylesheet" href="bm-muslim-pay.css">
 <link rel="stylesheet" href="bm-nav88.css">
+<link rel="stylesheet" href="bm-app-update.css">
 </head><body>
 <title>Best Muslim</title>
 <meta name="description" content="Best Muslim — checklist ibadah harian & kehadiran hati dalam salat">
@@ -3891,8 +3892,10 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",sta
 </script>
 
 <script src="bm-store-config.js"></script>
+<script src="bm-app-update-config.js"></script>
 <script src="bm-store-gate.js"></script>
 <script src="bm-i18n.js" defer></script>
+<script src="bm-app-update.js" defer></script>
 <script src="bm-lang.js" defer></script>
 <script src="bm-salat-ux.js" defer></script>
 <script src="bm-kata-quran.js" defer></script>
@@ -8705,7 +8708,7 @@ const OV=[
  ["ov","#overlay",1,"#overlayX"],["mur","#murSheet",1,"#murClose"],["flow","#v2Flow",0,"#flX"],["qs","#qSheet",0,"#qSheetX"],
  ["duo","#duoOv",1,"#duoOv [data-dx]"],["pqs","#pqSheet",0,"#pqSheet [data-pqx]"],["pqc","#pqCel",0,"#pqCelX"],["srs","#srSheet",0,"#srShX"],
  ["aktk","#akTk",0,"#akTk [data-akx]"],["akqz","#akQz",0,"#akQz [data-qend]"],["akg","#akGame",0,"#akGame [data-gx]"],
- ["bbs","#bbSheet",0,"#bbSheet [data-bbclose]"],["rks","#rkSheet",0,"#rkSheet [data-rkclose]"],["da","#daPop",0,"#daX"],["ks","#ksSheet",0,"#ksLater"],["hk","#hkOv",1,"#hkOv [data-hkclose]"],["hkn","#hkNote",1,"#hkNote [data-hknotex]"]];
+ ["bbs","#bbSheet",0,"#bbSheet [data-bbclose]"],["rks","#rkSheet",0,"#rkSheet [data-rkclose]"],["da","#daPop",0,"#daX"],["ks","#ksSheet",0,"#ksLater"],["hk","#hkOv",1,"#hkOv [data-hkclose]"],["hkn","#hkNote",1,"#hkNote [data-hknotex]"],["bmupd","#bmAppUpdate",0,"#bmAppUpdateLater"]];
 const curPage=()=>{ const p=document.querySelector(".page.on"); return p?p.id.replace(/^page-/,""):"beranda"; };
 function sig(){ const out=[], pg=curPage();
   if(pg!=="beranda") out.push("p:"+pg);
